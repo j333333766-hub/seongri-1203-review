@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4731c">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="2026년 12월 3일 인천성리중학교 교사 연수 「앱스스크립트로 수업 웹앱 만들기」 복기 사이트 — 8가지 실습 순서, Gemini 프롬프트, 막힐 때">
+  <meta property="og:title" content="앱스스크립트로 수업 웹앱 만들기 · 연수 복기">
+  <meta property="og:description" content="2026. 12. 3. 인천성리중학교 교사 연수 — 8가지 실습 순서·프롬프트">
+  <title>앱스스크립트로 수업 웹앱 만들기 · 연수 복기 2026.12.3</title>
+  <link rel="icon" href="emoji/1f4bb.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/review.css">
+  <link rel="stylesheet" href="css/seobu.css">
+  <style>
+    .shots { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 2px; }
+    .shots figure { margin: 0; width: 220px; max-width: 100%; }
+    .shots img { width: 100%; border: 1px solid #e6dfd0; border-radius: 8px; cursor: zoom-in; display: block; }
+    .shots figcaption { font-size: 12px; color: #6b6355; margin-top: 3px; }
+    .quiz { margin: 10px 0; padding: 10px 14px; background: #f6f2e8; border-radius: 12px; }
+    .quiz summary { cursor: pointer; font-weight: 700; }
+    .quiz ol { margin: 6px 0 4px 20px; padding: 0; }
+    .quiz li.ans { font-weight: 700; color: #00804e; }
+    dialog.zoom { border: 0; padding: 0; background: transparent; max-width: 96vw; }
+    dialog.zoom img { max-width: 96vw; max-height: 92vh; border-radius: 10px; display: block; }
+    dialog.zoom::backdrop { background: rgba(0,0,0,.7); }
+  </style>
+</head>
+<body>
+  <header class="band">
+    <div class="band-inner">
+      <div>
+        <div class="kicker">인천성리중학교 교사 연수 · 복기</div>
+        <h1>앱스스크립트로 수업 웹앱 만들기</h1>
+        <div class="sub">2026. 12. 3.(목) · 인천성리중학교 · 강사 조창현(구월중학교)</div>
+      </div>
+      <div class="chars" aria-hidden="true"><img src="img/ch-read.png" alt=""><img src="img/ch-walk.png" alt=""><img src="img/ch-write.png" alt=""></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card intro">
+      <h2>연수를 한눈에</h2>
+      <div class="stats" id="stats"></div>
+      <nav class="toc" id="toc" aria-label="단계 목차"></nav>
+      <div class="links"><a class="link-btn" href="https://han.gl/261203" target="_blank" rel="noopener"><img src="emoji/1f4bb.svg" alt="">연수 사이트 열기 (han.gl/261203) ↗</a></div>
+      <p class="muted">연수에서 쓰는 실시간 사이트를 정리한 복기판이에요. 입장·강사 화면 같은 실시간 기능은 뺐어요. <b>시험지 PDF와 실습 패들렛</b>은 학생 자료라 여기에는 싣지 않고 연수 사이트에서만 열어요. 나이스 교과 일기 프롬프트의 인증키 자리에는 <b>나이스 교육정보 개방 포털에서 받은 내 인증키</b>를 넣어요.</p>
+    </section>
+
+    <div id="steps"></div>
+
+    <section class="card" id="trouble">
+      <h2>🧯 막힐 때 이렇게</h2>
+      <div id="trouble-body"></div>
+    </section>
+
+    <footer class="foot">앱스스크립트로 수업 웹앱 만들기 · 2026. 12. 3. 인천성리중학교 교사 연수<br>캐릭터: 인천광역시교육청 읽·걷·쓰 · 이모지 그림: Twemoji (CC-BY 4.0)</footer>
+  </main>
+  <dialog class="zoom" id="zoom"><img alt=""></dialog>
+  <div class="toast hidden" id="toast" role="status"></div>
+  <a class="to-top" href="#" aria-label="맨 위로">↑</a>
+  <script type="module" src="js/review.js"></script>
+</body>
+</html>

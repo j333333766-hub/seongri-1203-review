@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../emoji/1f5a5.svg">
+<title>노트북 화면 모니터링 안내</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--or:#f4731c;--or-d:#c4560c;--gr:#00a363;--gr-d:#007a4a;--bl:#1a64b7;--bl-d:#0f4a8c;--bg:#fbf8f1;--line:#e8e1d3;--ink:#1d2433;--soft:#5f6676}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;word-break:keep-all}
+img{max-width:100%;display:block}a{color:var(--bl-d)}
+.bar{height:6px;background:linear-gradient(90deg,var(--or) 0 33.4%,var(--gr) 33.4% 66.7%,var(--bl) 66.7%)}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;text-decoration:none;font-weight:700;color:var(--ink);padding:6px 14px;border-radius:99px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:#f3eee2}nav a.home{color:var(--bl-d)}
+header{padding:28px 0 8px}h1{font-size:clamp(27px,4.4vw,42px);line-height:1.25;margin:0 0 8px;letter-spacing:-.8px}
+header p{margin:0 0 18px;color:var(--soft);font-size:18px;max-width:44em}
+section{padding:34px 0 8px}h2{font-size:27px;margin:0 0 4px;letter-spacing:-.5px}.sub{margin:0 0 18px;color:var(--soft)}
+.shot{border:1px solid var(--line);border-radius:12px;background:#fff;cursor:zoom-in;padding:0;display:block;width:100%;overflow:hidden}
+.shot img{width:100%;height:auto}
+.steps{display:grid;gap:14px;list-style:none;margin:0;padding:0}
+.steps>li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:center}
+.steps>li.one{grid-template-columns:1fr}
+.steps h3{margin:0 0 6px;font-size:20px;display:flex;gap:10px;align-items:center}
+.steps h3 i{flex:none;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--bl);color:#fff;display:grid;place-items:center;font-size:17px}
+#class .steps h3 i{background:var(--gr-d)}
+.steps p{margin:4px 0}.steps .shot img{max-height:330px;object-fit:contain;background:#f6f7fa}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-block;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 16px;background:var(--bl-d);color:#fff}
+.btn.g{background:var(--gr-d)}.btn.o{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.tip{color:var(--soft);font-size:15px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rules div{background:#fff;border:1px solid var(--line);border-left:5px solid var(--or);border-radius:12px;padding:14px 18px}.rules b{display:block;font-size:17.5px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}summary{cursor:pointer;font-weight:700;padding:13px 18px}details p{margin:0;padding:0 18px 15px}
+footer{padding:34px 0;color:var(--soft);font-size:14.5px}
+code{background:#f1ecdf;border-radius:6px;padding:1px 6px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}dialog::backdrop{background:#000b}dialog img{max-width:96vw;max-height:92vh;border-radius:10px;background:#fff}
+@media(max-width:800px){.steps>li,.rules{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<nav aria-label="페이지 안 이동"><div class="w"><a class="home" href="../">← 연수 화면</a><a href="#join">내 화면 보내기</a><a href="#class">우리 반에서 쓰기</a><a href="#rules">지킬 것</a><a href="#faq">안 될 때</a></div></nav>
+<main class="w">
+<header>
+  <h1>노트북 화면 실시간 모니터링</h1>
+  <p>학생들의 노트북 화면을 교사 노트북 한 대에서 봐요. 화면은 같은 Wi-Fi 안에서 교사 노트북으로만 가요.</p>
+  <button class="shot" type="button"><img src="../img/guide/m01_grid.jpg" alt="교사 화면: 학생 12명의 화면이 한눈에 보이고, 선생님을 호출한 학생은 주황 테두리로 표시된다" width="2000" height="861"></button>
+  <p class="tip">그림을 누르면 크게 보여요. 그림 속 학생 이름은 예시예요.</p>
+</header>
+
+<section id="join">
+  <h2>내 화면 보내기 (학생)</h2><p class="sub">오늘은 선생님들이 학생이 되어 강사 노트북으로 화면을 보내요.</p>
+  <ol class="steps">
+    <li class="one"><div><h3><i>1</i>다른 창 닫기</h3><p>보내는 동안 <b>화면 전체</b>가 보여요. 나이스·메신저·메일처럼 남이 보면 안 되는 창은 먼저 닫아요.</p></div></li>
+    <li class="one"><div><h3><i>2</i>학생 프로그램 받아 실행하기</h3><p>설치 없이 파일 하나를 실행해요. 파란 「Windows의 PC 보호」 창이 나오면 <b>추가 정보 → 실행</b>을 눌러요.</p>
+      <div class="btns"><a class="btn" href="https://github.com/j33333376-ops/screen-monitor/releases/latest/download/screen-monitor-student.exe">학생 프로그램 (윈도우)</a><a class="btn o" href="https://github.com/j33333376-ops/screen-monitor/releases/latest/download/screen-monitor-student.apk">학생 프로그램 (안드로이드 태블릿)</a></div></div></li>
+    <li><div><h3><i>3</i>앞 화면 보고 적기</h3><p>앞 화면의 <b>Wi-Fi</b>에 연결하고 <b>서버 주소</b>와 <b>수업 코드</b>를 그대로 적어요.</p><p>학년·반·번호는 다른 사람과 겹치면 안 돼요. 연수에서는 연수 화면에 나온 「내 번호」를 써요.</p></div><button class="shot" type="button"><img src="../img/guide/m02_connect.jpg" alt="앞 화면에 띄우는 접속 안내: 서버 주소, 수업 코드, Wi-Fi 이름과 비밀번호"></button></li>
+    <li><div><h3><i>4</i>전송 시작</h3><p><b>전송 시작</b>을 누르고 초록 글씨 「전송 중」을 확인해요. 안드로이드는 화면 공유 창에서 <b>지금 시작</b>도 눌러요.</p><p>질문이 있으면 <b>선생님 호출</b>을 눌러요.</p></div><button class="shot" type="button"><img src="../img/guide/m03_student.jpg" alt="학생 프로그램: 서버 주소, 수업 코드, 학년, 반, 번호, 이름 칸과 전송 시작 단추"></button></li>
+    <li><div><h3><i>5</i>끝낼 때</h3><p><b>전송 중지</b>를 누르면 바로 멈춰요.</p><p>창의 ✕만 누르면 꺼지지 않고 작업 표시줄 오른쪽 끝(트레이)에 남아요. 아이콘을 <b>오른쪽 단추로 눌러 종료</b>까지 해요.</p></div><button class="shot" type="button"><img src="../img/guide/m04_sending.jpg" alt="전송 중인 학생 프로그램: 전송 중지와 호출 취소 단추, 전송 중·PDF 저장 중 표시, 선생님 메시지"></button></li>
+  </ol>
+</section>
+
+<section id="class">
+  <h2>우리 반에서 쓰기 (교사)</h2><p class="sub">회원 가입도 비용도 없어요. 교사 노트북이 서버 노릇을 해요.</p>
+  <ol class="steps">
+    <li class="one"><div><h3><i>1</i>교사 프로그램 설치</h3><p>설치하고 처음 켤 때 <b>교사 비밀번호</b>와 <b>PDF 저장 폴더</b>를 정해요.</p><p>학생이 들어오려면 방화벽에서 <b>TCP 8080</b>을 열어야 해요. 설치 첫 화면에서 「모든 사용자용(관리자)」을 고르면 설치하면서 함께 열 수 있어요.</p>
+      <div class="btns"><a class="btn g" href="https://github.com/j33333376-ops/screen-monitor/releases/latest/download/screen-monitor-teacher-setup.exe">교사 프로그램 (윈도우 설치)</a><a class="btn o" href="https://github.com/j33333376-ops/screen-monitor/releases/latest/download/screen-monitor-teacher.zip">설치할 수 없는 노트북용 zip</a></div></div></li>
+    <li><div><h3><i>2</i>수업 시작</h3><p>비밀번호를 넣고 수업명을 적은 뒤 <b>수업 시작</b>을 눌러요.</p></div><button class="shot" type="button"><img src="../img/guide/m05_start.jpg" alt="교사 로그인 화면: 비밀번호, 수업명, 저장 화질, 캡처 주기, 수업 시작 단추"></button></li>
+    <li><div><h3><i>3</i>접속 안내 띄우기</h3><p>왼쪽 위 <b>수업 코드 ↗</b>를 누르면 주소·코드·Wi-Fi가 큰 창으로 나와요. 앞 화면에 띄워요.</p><p>학생 프로그램은 <code>http://교사IP:8080/student</code>에서도 받을 수 있어요(인터넷이 막혀도 돼요).</p></div><button class="shot" type="button"><img src="../img/guide/m02_connect.jpg" alt="접속 안내 창"></button></li>
+    <li><div><h3><i>4</i>크게 보기 · 이전 화면</h3><p>학생 칸을 누르면 크게 보여요. <b>이전</b>을 누르면 조금 전 화면을 차례로 볼 수 있어요.</p></div><button class="shot" type="button"><img src="../img/guide/m06_zoom.jpg" alt="학생 한 명의 화면을 크게 본 모습"></button></li>
+    <li><div><h3><i>5</i>호출 · 메시지</h3><p>호출한 학생 칸은 주황 테두리가 돼요. <b>호출</b>에서 이름을 누르면 그 화면이 열려요.</p><p>전체나 한 명에게 짧은 글과 링크를 보낼 수 있어요.</p></div><button class="shot" type="button"><img src="../img/guide/m07_call.jpg" alt="교사 화면의 호출 목록"></button></li>
+    <li><div><h3><i>6</i>수업 종료 → 학생별 PDF</h3><p><b>수업 종료</b>를 누르면 학생마다 PDF가 한 개씩 저장돼요. 쪽마다 캡처 시각이 찍혀 과정 평가의 근거로 쓸 수 있어요.</p><p>「PDF 저장 완료」를 본 다음 노트북을 꺼요. 기록이 필요 없으면 저장을 켜지 않아요.</p></div><button class="shot" type="button"><img src="../img/guide/m08_pdf.jpg" alt="저장된 PDF의 한 쪽: 학생 화면과 캡처 시각"></button></li>
+  </ol>
+</section>
+
+<section id="rules">
+  <h2>꼭 지킬 것</h2><p class="sub">학생의 화면도 개인정보예요.</p>
+  <div class="rules">
+    <div><b>먼저 알려요</b>언제, 무엇을 보려고, 저장하는지 학생에게 알리고 시작해요.</div>
+    <div><b>동의와 보관 기간을 정해요</b>저장한다면 학교 개인정보 지침을 확인해요. 만 14세 미만은 보호자 동의를 확인해요.</div>
+    <div><b>수업 시간에만</b>수업이 끝나면 종료하고, 학생도 프로그램을 끄게 해요.</div>
+    <div><b>학교 Wi-Fi 안에서만</b>인터넷에 주소를 공개하지 않아요. PDF를 외부 AI에 올리기 전에 이름과 동의 범위를 확인해요.</div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>안 될 때</h2><p class="sub">대부분 Wi-Fi나 방화벽 때문이에요.</p>
+  <details><summary>연결이 안 돼요</summary><p>① 교사 노트북과 같은 Wi-Fi인지 ② 주소 숫자와 수업 코드가 앞 화면과 같은지 ③ 교사 노트북 방화벽에서 TCP 8080이 열렸는지 차례로 봐요. 셋 다 맞는데 안 되면 무선망이 기기끼리의 연결을 막은 경우일 수 있어요. 학교 정보 담당자에게 물어보거나 교사 노트북의 모바일 핫스팟으로 해 봐요.</p></details>
+  <details><summary>이미 접속 중인 번호라고 나와요</summary><p>학년·반·번호가 다른 사람과 같아요. 번호를 바꿔 다시 시작해요.</p></details>
+  <details><summary>내려받기나 실행이 막혀요</summary><p>서명이 없는 파일이라 경고가 나올 수 있어요. 브라우저에서는 「유지」, 파란 보호 창에서는 「추가 정보 → 실행」을 눌러요. 학교 보안 프로그램이 막으면 억지로 풀지 말고 짝과 함께 봐요.</p></details>
+  <details><summary>「현재 프로그램이 실행중입니다」라고 나와요</summary><p>이미 켜져 있어요. 작업 표시줄 오른쪽 끝의 아이콘에서 「창 열기」를 눌러요.</p></details>
+  <details><summary>아이패드·크롬북·맥도 되나요?</summary><p>지금은 윈도우 PC와 안드로이드 태블릿(8.0 이상)만 돼요.</p></details>
+</section>
+</main>
+<footer><div class="w">학생 화면 실시간 모니터 · 교사 프로그램 2026.09.29 · 학생 프로그램 1.5.0 · 학교 내부망용 시제품 · <a href="https://youtu.be/7HzPnqCXQtY" target="_blank" rel="noopener">실제 수업 영상</a></div></footer>
+<dialog id="z" aria-label="크게 보기"><img alt=""></dialog>
+<script>
+const z=document.getElementById('z'),zi=z.querySelector('img');
+document.querySelectorAll('.shot').forEach(b=>b.onclick=()=>{const i=b.querySelector('img');zi.src=i.src;zi.alt=i.alt;z.showModal()});
+z.onclick=()=>z.close();
+</script>
+</body>
+</html>
