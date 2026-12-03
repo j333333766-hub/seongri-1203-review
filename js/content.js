@@ -141,7 +141,7 @@ Code.gs 와 index.html 을 각각 코드 블록 하나로, 생략 없이 끝까�
 - 위쪽에 제출 수 / 입장한 학생 수, 정답률을 보여 준다.
 - 학년·반을 골라 그 반 학생만 볼 수 있다(여러 반을 가르치므로).
 - [모든 답 지우기] 단추(확인 후 지움).
-- [모든 화면 공통] 학생 화면·교사 화면(비밀번호 넣기 전 포함) 어디서나 맨 아래 가운데에 단추 모양 링크 「🌐 다른 주소용 index.html 받기」를 늘 보이게 둔다(<a id="outsideLink" target="_blank">, 화면을 바꿔도 사라지지 않게 body 맨 끝에 하나만). 페이지가 열리자마자 google.script.run.withSuccessHandler(function(u){ document.getElementById('outsideLink').href = u + '?page=download'; }).getAppUrl() 로 주소를 채운다. 이 링크는 빼지 말 것.
+- 교사 화면 맨 위 오른쪽에 작은 링크 「🌐 다른 주소용 index.html 받기」를 둔다(<a id="outsideLink" target="_blank">). 교사가 들어오면 google.script.run.withSuccessHandler(function(u){ outsideLink.href = u + '?page=download'; }).getAppUrl() 로 주소를 채운다.
 
 [만드는 방법 — 꼭 지켜 줘]
 - 파일은 두 개만: Code.gs 와 index.html. 학생 화면과 교사 화면은 index.html 하나에서 page 값으로 나눈다.
@@ -158,7 +158,7 @@ Code.gs 와 index.html 을 각각 코드 블록 하나로, 생략 없이 끝까�
 - Code.gs 맨 끝에 아래 [다른 주소로 열기 코드]를 한 글자도 바꾸지 말고 그대로 붙인다. doPost·getAppUrl 은 따로 만들지 않는다.
 - 서버 안에서만 쓰는 함수(시트 만들기 등)는 이름 끝에 _ 를 붙이고, 화면에서 부르는 함수는 _ 없이 짓는다.
 - 화면에 필요한 값(page 등)은 doGet 에서 템플릿으로 넣고, index.html 에서 window.location 으로 주소를 읽지 않는다.
-- 끝에 붙여 넣는 순서와 배포 방법(배포 → 새 배포 → 웹 앱 → 실행: 나 → 액세스: 모든 사용자)을 짧게 알려 줘. 마지막에 "구글 화면이 잘 안 열리면: 화면 맨 아래 「다른 주소용 index.html 받기」로 받은 파일을 Netlify Drop(app.netlify.com/drop)에 올리고, 학생은 그 주소, 교사는 그 주소 끝에 ?page=teacher" 를 한 줄 덧붙여 줘.
+- 끝에 붙여 넣는 순서와 배포 방법(배포 → 새 배포 → 웹 앱 → 실행: 나 → 액세스: 모든 사용자)을 짧게 알려 줘. 마지막에 "구글 화면이 잘 안 열리면: 교사 화면의 「다른 주소용 index.html 받기」로 받은 파일을 Netlify Drop(app.netlify.com/drop)에 올리고, 학생은 그 주소, 교사는 그 주소 끝에 ?page=teacher" 를 한 줄 덧붙여 줘.
 
 Code.gs 와 index.html 을 각각 코드 블록 하나로, 생략 없이 끝까지 보여 줘.
 
@@ -279,7 +279,7 @@ export const STEPS = [
         { id: 'teacher', text: '<b>웹 앱 URL</b>을 복사해 새 탭에 열고, 주소 끝에 <b>?page=teacher</b> 를 붙여 비밀번호로 <b>교사 화면</b>에 들어갔어요', hint: '…/exec?page=teacher 처럼 붙여요. 비밀번호는 Code.gs 맨 위에 있어요.' },
         { id: 'pair', text: '아래 칸에 <b>학생 주소</b>(…/exec)를 붙여 QR을 만들고, <b>짝이 휴대폰으로 찍어</b> 학생으로 입장 → 내가 문제를 넘기면 짝 화면이 따라왔어요', hint: '짝은 학년·반·번호·이름을 아무렇게나 적어도 돼요. 문제를 넘기고 3초쯤 기다려요.' },
         { id: 'card', text: '짝이 답을 내니 내 교사 화면 카드가 <b>초록(정답) · 빨강(오답)</b>으로 바뀌고, 5번 <b>그림</b>이 작게 보였어요' },
-        { id: 'outside', optional: true, text: '(구글 화면이 잘 안 열릴 때) 앱 화면 맨 아래 <b>🌐 다른 주소용 index.html 받기</b> → 받은 index.html 을 새 폴더에 넣어(이름이 index (1).html 처럼 바뀌었으면 <b>index.html</b> 로 고치기) <b>Netlify Drop</b>에 폴더째 끌어다 놓기 → 나온 주소가 학생 주소, 끝에 <b>?page=teacher</b> 를 붙이면 교사 화면', hint: 'Netlify 에 올리는 것은 화면을 여는 파일 하나뿐이에요. 화면과 저장은 그대로 내 시트·앱스스크립트가 맡아서, 학생 답은 똑같이 내 시트에 쌓이고 교사 화면에도 보여요. 링크가 안 보이거나 화면이 안 열리면 시크릿 창에서 웹 앱 주소 끝에 <b>?page=download</b> 를 붙여 열어도 같은 파일이 받아져요.' },
+        { id: 'outside', optional: true, text: '(구글 화면이 잘 안 열릴 때) 교사 화면 위 <b>🌐 다른 주소용 index.html 받기</b> → 받은 index.html 을 새 폴더에 넣어(이름이 index (1).html 처럼 바뀌었으면 <b>index.html</b> 로 고치기) <b>Netlify Drop</b>에 폴더째 끌어다 놓기 → 나온 주소가 학생 주소, 끝에 <b>?page=teacher</b> 를 붙이면 교사 화면', hint: 'Netlify 에 올리는 것은 화면을 여는 파일 하나뿐이에요. 화면과 저장은 그대로 내 시트·앱스스크립트가 맡아서, 학생 답은 똑같이 내 시트에 쌓이고 교사 화면에도 보여요. 교사 화면이 안 열려 링크를 못 누르면 시크릿 창에서 웹 앱 주소 끝에 <b>?page=download</b> 를 붙여 열어도 같은 파일이 받아져요.' },
         { id: 'sheetsee', optional: true, text: '(해 보고 싶으면) 시트로 돌아가 저절로 생긴 <b>[학생] · [응답]</b> 탭에 답이 쌓인 것을 봤어요' }] },
       { type: 'qrmaker' },
       { type: 'prompt', title: '2. 안 되거나 고치고 싶을 때 (같은 Gemini 대화에)', key: 'quizfix', small: true },
