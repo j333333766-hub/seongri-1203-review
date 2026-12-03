@@ -268,7 +268,7 @@ export const STEPS = [
         ok: '✓ 맞아요! 수업 시간에만 기록해요. 쉬는 시간이나 집에서 연 것은 쌓이지 않아요.', no: '선생님이 [수업 시작]을 누른 동안에만 쌓여요. 수업 밖에서 연 것은 버려요.' }] },
   { id: 'quiz', tab: 'Gemini 퀴즈 앱', part: 1, short: 'Gemini로 퀴즈 앱', title: 'Gemini로 실시간 퀴즈 앱 만들기 — OX · 선 긋기 · 선다형 · 서답형 · 그림', goal: '프롬프트 하나로 Gemini가 코드 두 개(Code.gs · index.html)를 만들어 줘요. 새 시트에 붙여 넣고 배포하면, 교사가 문제를 넘길 때 학생 화면이 따라오는 퀴즈 앱이 생겨요.',
     blocks: [
-      { type: 'links', items: [{ label: 'Gemini 열기', url: 'https://gemini.google.com', emoji: '1f4bb' }, { label: '새 구글 시트', url: 'https://sheets.new', emoji: '1f4c4' }, { label: 'Netlify Drop', url: 'https://app.netlify.com/drop', emoji: '1f310' }, { label: '다른 주소로 열기(GitHub)', url: 'https://j333333766-hub.github.io/seongri-1203-review/open/', emoji: '1f310' }] },
+      { type: 'links', items: [{ label: 'Gemini 열기', url: 'https://gemini.google.com', emoji: '1f4bb' }, { label: '새 구글 시트', url: 'https://sheets.new', emoji: '1f4c4' }, { label: 'Netlify Drop', url: 'https://app.netlify.com/drop', emoji: '1f310' }] },
       { type: 'prompt', title: '1. 복사 → 괄호 두 곳(교과·학년, 주제)만 바꿔 Gemini 에 보내기', key: 'quiz' },
       { type: 'tasks', items: [
         { id: 'ask', text: '괄호 두 곳을 내 수업으로 바꿔 Gemini(<b>4 Hydrogen</b>)에 보냈어요 — 1~2분 뒤 코드 상자 두 개(Code.gs · index.html)가 나와요', hint: '빠른 모델은 기능을 빠뜨릴 때가 있어요. 모델 단추에서 Hydrogen 을 골라요.', img: [{ src: 's18_gemini_model', cap: '모델 단추 → 4 Hydrogen' }] },
@@ -279,11 +279,11 @@ export const STEPS = [
         { id: 'teacher', text: '<b>웹 앱 URL</b>을 복사해 새 탭에 열고, 주소 끝에 <b>?page=teacher</b> 를 붙여 비밀번호로 <b>교사 화면</b>에 들어갔어요', hint: '…/exec?page=teacher 처럼 붙여요. 비밀번호는 Code.gs 맨 위에 있어요.' },
         { id: 'pair', text: '아래 칸에 <b>학생 주소</b>(…/exec)를 붙여 QR을 만들고, <b>짝이 휴대폰으로 찍어</b> 학생으로 입장 → 내가 문제를 넘기면 짝 화면이 따라왔어요', hint: '짝은 학년·반·번호·이름을 아무렇게나 적어도 돼요. 문제를 넘기고 3초쯤 기다려요.' },
         { id: 'card', text: '짝이 답을 내니 내 교사 화면 카드가 <b>초록(정답) · 빨강(오답)</b>으로 바뀌고, 5번 <b>그림</b>이 작게 보였어요' },
-        { id: 'outside', optional: true, text: '(구글 화면이 잘 안 열릴 때) 교사 화면 위 <b>🌐 다른 주소용 index.html 받기</b> → 받은 index.html 을 새 폴더에 넣어 <b>Netlify Drop</b>에 끌어다 놓기 → 나온 주소가 학생 주소, 끝에 <b>?page=teacher</b> 를 붙이면 교사 화면', hint: '교사 화면조차 안 열리면 위 <b>다른 주소로 열기(GitHub)</b> 단추 → 웹 앱 주소(…/exec)를 붙여 넣으면 학생·교사 주소가 바로 나와요(파일 올릴 필요 없음). 화면과 저장은 그대로 내 시트·앱스스크립트가 맡아요.' },
+        { id: 'outside', optional: true, text: '(구글 화면이 잘 안 열릴 때) 교사 화면 위 <b>🌐 다른 주소용 index.html 받기</b> → 받은 index.html 을 새 폴더에 넣어(이름이 index (1).html 처럼 바뀌었으면 <b>index.html</b> 로 고치기) <b>Netlify Drop</b>에 폴더째 끌어다 놓기 → 나온 주소가 학생 주소, 끝에 <b>?page=teacher</b> 를 붙이면 교사 화면', hint: 'Netlify 에 올리는 것은 화면을 여는 파일 하나뿐이에요. 화면과 저장은 그대로 내 시트·앱스스크립트가 맡아서, 학생 답은 똑같이 내 시트에 쌓이고 교사 화면에도 보여요. 교사 화면이 안 열려 링크를 못 누르면 시크릿 창에서 웹 앱 주소 끝에 <b>?page=download</b> 를 붙여 열어도 같은 파일이 받아져요.' },
         { id: 'sheetsee', optional: true, text: '(해 보고 싶으면) 시트로 돌아가 저절로 생긴 <b>[학생] · [응답]</b> 탭에 답이 쌓인 것을 봤어요' }] },
       { type: 'qrmaker' },
       { type: 'prompt', title: '2. 안 되거나 고치고 싶을 때 (같은 Gemini 대화에)', key: 'quizfix', small: true },
-      { type: 'note', html: '🔁 고친 코드를 붙여 넣은 뒤에는 꼭 <b>배포 → 배포 관리 → ✏️(연필) → 버전: 새 버전 → 배포</b>. 저장만 하면 학생 화면은 그대로예요. 「새 배포」를 누르면 주소가 바뀌어요.<br>🖍️ 화면에 오류가 나오면 그 글을 그대로 복사해 2번 프롬프트 괄호에 붙여요.<br>🌐 구글 화면이 「현재 파일을 열 수 없습니다」로 안 열리면(크롬에 구글 계정 여러 개): 시크릿 창으로 열거나, <b>Netlify·GitHub 다른 주소</b>로 열어요. 다른 주소는 구글 로그인을 쓰지 않아서 계정 문제가 없어요. 코드를 고쳐 새 버전으로 배포해도 다른 주소는 다시 올리지 않아도 돼요(「새 배포」로 주소가 바뀔 때만 다시).' },
+      { type: 'note', html: '🔁 고친 코드를 붙여 넣은 뒤에는 꼭 <b>배포 → 배포 관리 → ✏️(연필) → 버전: 새 버전 → 배포</b>. 저장만 하면 학생 화면은 그대로예요. 「새 배포」를 누르면 주소가 바뀌어요.<br>🖍️ 화면에 오류가 나오면 그 글을 그대로 복사해 2번 프롬프트 괄호에 붙여요.<br>🌐 구글 화면이 「현재 파일을 열 수 없습니다」로 안 열리면(크롬에 구글 계정 여러 개): 시크릿 창으로 열거나, 교사 화면에서 받은 index.html 을 <b>내 Netlify</b>에 올려 그 주소로 열어요. 다른 주소는 구글 로그인을 쓰지 않아서 계정 문제가 없어요. 코드를 고쳐 새 버전으로 배포해도 다른 주소는 다시 올리지 않아도 돼요(「새 배포」로 주소가 바뀔 때만 다시).' },
       { type: 'check', id: 'quizsync', q: '교사가 문제를 넘기면 학생 화면은 어떻게 따라올까요?', options: ['교사가 학생 기기를 원격으로 조종해서', '학생 화면이 3초마다 서버에 「지금 몇 번 문제?」를 물어봐서', '구글 시트가 학생 휴대폰에 알림을 보내서'], answer: 1,
         ok: '✓ 맞아요! 학생 화면이 3초마다 앱스스크립트에 물어봐요. 그래서 넘기고 나서 조금 기다려야 해요.', no: '학생 화면이 3초마다 앱스스크립트에 「지금 몇 번?」을 물어봐요. 그래서 넘기고 나서 1~3초 뒤에 바뀌어요.' }] },
   // 12/3 사용자: 나이스 교육정보 개방 포털 API로 우리 반 오늘 시간표를 불러오는 교과 일기 앱(프롬프트는 연수 폴더 「Gemini 프롬프트(교과 일기앱 나이스).txt」)
