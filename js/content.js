@@ -141,6 +141,7 @@ Code.gs 와 index.html 을 각각 코드 블록 하나로, 생략 없이 끝까�
 - 위쪽에 제출 수 / 입장한 학생 수, 정답률을 보여 준다.
 - 학년·반을 골라 그 반 학생만 볼 수 있다(여러 반을 가르치므로).
 - [모든 답 지우기] 단추(확인 후 지움).
+- 교사 화면 맨 위 오른쪽에 작은 링크 「🌐 다른 주소용 index.html 받기」를 둔다(<a id="outsideLink" target="_blank">). 교사가 들어오면 google.script.run.withSuccessHandler(function(u){ outsideLink.href = u + '?page=download'; }).getAppUrl() 로 주소를 채운다.
 
 [만드는 방법 — 꼭 지켜 줘]
 - 파일은 두 개만: Code.gs 와 index.html. 학생 화면과 교사 화면은 index.html 하나에서 page 값으로 나눈다.
@@ -153,9 +154,61 @@ Code.gs 와 index.html 을 각각 코드 블록 하나로, 생략 없이 끝까�
 - 화면과 서버는 google.script.run 으로 주고받는다. 바깥 라이브러리는 쓰지 않는다.
 - 교사 비밀번호는 서버에서 확인한다(교사용 함수마다 비밀번호를 받아 확인).
 - 휴대폰·태블릿·노트북에서 모두 보기 좋게, 글자는 크게.
-- 끝에 붙여 넣는 순서와 배포 방법(배포 → 새 배포 → 웹 앱 → 실행: 나 → 액세스: 모든 사용자)을 짧게 알려 줘.
+- doGet 의 맨 첫 줄은 꼭 이 한 줄로 한다: if (e && e.parameter && e.parameter.page === 'download') return outsideDownload_();
+- Code.gs 맨 끝에 아래 [다른 주소로 열기 코드]를 한 글자도 바꾸지 말고 그대로 붙인다. doPost·getAppUrl 은 따로 만들지 않는다.
+- 서버 안에서만 쓰는 함수(시트 만들기 등)는 이름 끝에 _ 를 붙이고, 화면에서 부르는 함수는 _ 없이 짓는다.
+- 화면에 필요한 값(page 등)은 doGet 에서 템플릿으로 넣고, index.html 에서 window.location 으로 주소를 읽지 않는다.
+- 끝에 붙여 넣는 순서와 배포 방법(배포 → 새 배포 → 웹 앱 → 실행: 나 → 액세스: 모든 사용자)을 짧게 알려 줘. 마지막에 "구글 화면이 잘 안 열리면: 교사 화면의 「다른 주소용 index.html 받기」로 받은 파일을 Netlify Drop(app.netlify.com/drop)에 올리고, 학생은 그 주소, 교사는 그 주소 끝에 ?page=teacher" 를 한 줄 덧붙여 줘.
 
-Code.gs 와 index.html 을 각각 코드 블록 하나로, 생략 없이 끝까지 보여 줘.`,
+Code.gs 와 index.html 을 각각 코드 블록 하나로, 생략 없이 끝까지 보여 줘.
+
+[다른 주소로 열기 코드] — Code.gs 맨 끝에 그대로
+// ===== [다른 주소로 열기] 여기부터 끝까지 고치지 말고 그대로 =====
+// 구글 화면이 잘 안 열릴 때(여러 구글 계정 등) 교사 화면의 [다른 주소용 index.html 받기]로 받은 파일을
+// Netlify·GitHub 에 올리면 같은 앱이 열린다. 화면과 저장은 계속 이 스크립트와 시트가 맡는다.
+var OUTSIDE_EXEC_RE = /^https:\\/\\/script\\.google\\.com\\/(a\\/macros\\/[\\w.-]+\\/|macros\\/)s\\/[\\w-]+\\/exec$/;
+function getAppUrl() { return ScriptApp.getService().getUrl(); }
+function doPost(e) {
+  var out;
+  try {
+    var q = JSON.parse(e.postData.contents), fn = String(q.fn || ''), args = q.args || [];
+    if (fn === 'outsidePage_') out = { ok: true, v: outsidePage_(args[0], args[1]) };
+    else if (!fn || /_$/.test(fn) || fn === 'doGet' || fn === 'doPost' || typeof globalThis[fn] !== 'function') throw new Error('쓸 수 없는 기능: ' + fn);
+    else out = { ok: true, v: globalThis[fn].apply(null, args) };
+  } catch (err) { out = { ok: false, err: String((err && err.message) || err) }; }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+function outsidePage_(page, exec) {
+  page = page === 'teacher' ? 'teacher' : 'student';
+  if (!OUTSIDE_EXEC_RE.test(String(exec))) exec = getAppUrl();
+  var html = doGet({ parameter: { page: page }, parameters: { page: [page] }, queryString: 'page=' + page }).getContent();
+  var shim = '<script>(function(E,P){function mk(s,f,u){return new Proxy({},{get:function(_,k){' +
+    'if(k==="withSuccessHandler")return function(h){return mk(h,f,u)};if(k==="withFailureHandler")return function(h){return mk(s,h,u)};' +
+    'if(k==="withUserObject")return function(o){return mk(s,f,o)};' +
+    'return function(){var a=[].slice.call(arguments);fetch(E,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:k,args:a})})' +
+    '.then(function(r){return r.json()}).then(function(d){if(d.ok){s&&s(d.v,u)}else if(f){f(new Error(d.err),u)}else{console.error(d.err)}})' +
+    '.catch(function(){f&&f(new Error("인터넷 연결을 확인하고 다시 해 주세요."),u)})}}})}' +
+    'window.google={script:{run:mk(),host:{close:function(){},setHeight:function(){},setWidth:function(){},origin:location.origin},' +
+    'url:{getLocation:function(cb){cb({parameter:{page:P},parameters:{page:[P]},hash:""})}}}}})(' + JSON.stringify(exec) + ',' + JSON.stringify(page) + ');</script>';
+  html = html.replace(/<base[^>]*>/i, '');
+  return /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, function (m) { return m + shim; }) : shim + html;
+}
+function outsideDownload_() {
+  var exec = getAppUrl();
+  var file = '<!DOCTYPE html>\\n<html lang="ko"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1"><title>수업 앱</title></head>\\n' +
+    '<body style="font-family:sans-serif;padding:24px;color:#555"><p id="msg">불러오는 중…</p>\\n<script>\\n' +
+    '// 이 주소의 앱스스크립트(구글 시트)가 화면을 보내 주고 답을 저장해요. 교사 화면은 주소 끝에 ?page=teacher\\n' +
+    'var EXEC = ' + JSON.stringify(exec) + ';\\n' +
+    'var PAGE = new URLSearchParams(location.search).get("page") === "teacher" ? "teacher" : "student";\\n' +
+    'fetch(EXEC, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fn: "outsidePage_", args: [PAGE, EXEC] }) })\\n' +
+    '  .then(function (r) { return r.json(); })\\n' +
+    '  .then(function (d) { if (!d.ok) throw new Error(d.err); document.open(); document.write(d.v); document.close(); })\\n' +
+    '  .catch(function (e) { document.getElementById("msg").textContent = "화면을 못 불러왔어요. 새로 고침(F5) 해 주세요. (" + e.message + ")"; });\\n' +
+    '</script></body></html>\\n';
+  return ContentService.createTextOutput(file).downloadAsFile('index.html');
+}
+// ===== [다른 주소로 열기] 끝 =====`,
   quizfix: `앱을 써 보니 이런 문제가 있어. 고쳐 줘: (오류 메시지나 고칠 점을 그대로 붙여 넣기)
 고친 파일(Code.gs 또는 index.html)을 생략 없이 처음부터 끝까지 다시 보여 줘. 앞에서 말한 [만드는 방법]의 규칙은 그대로 지켜 줘.`,
   fix: `방금 만든 activity.html 에서 이것만 고쳐줘: (고치고 싶은 점)
@@ -215,7 +268,7 @@ export const STEPS = [
         ok: '✓ 맞아요! 수업 시간에만 기록해요. 쉬는 시간이나 집에서 연 것은 쌓이지 않아요.', no: '선생님이 [수업 시작]을 누른 동안에만 쌓여요. 수업 밖에서 연 것은 버려요.' }] },
   { id: 'quiz', tab: 'Gemini 퀴즈 앱', part: 1, short: 'Gemini로 퀴즈 앱', title: 'Gemini로 실시간 퀴즈 앱 만들기 — OX · 선 긋기 · 선다형 · 서답형 · 그림', goal: '프롬프트 하나로 Gemini가 코드 두 개(Code.gs · index.html)를 만들어 줘요. 새 시트에 붙여 넣고 배포하면, 교사가 문제를 넘길 때 학생 화면이 따라오는 퀴즈 앱이 생겨요.',
     blocks: [
-      { type: 'links', items: [{ label: 'Gemini 열기', url: 'https://gemini.google.com', emoji: '1f4bb' }, { label: '새 구글 시트', url: 'https://sheets.new', emoji: '1f4c4' }] },
+      { type: 'links', items: [{ label: 'Gemini 열기', url: 'https://gemini.google.com', emoji: '1f4bb' }, { label: '새 구글 시트', url: 'https://sheets.new', emoji: '1f4c4' }, { label: 'Netlify Drop', url: 'https://app.netlify.com/drop', emoji: '1f310' }, { label: '다른 주소로 열기(GitHub)', url: 'https://j333333766-hub.github.io/seongri-1203-review/open/', emoji: '1f310' }] },
       { type: 'prompt', title: '1. 복사 → 괄호 두 곳(교과·학년, 주제)만 바꿔 Gemini 에 보내기', key: 'quiz' },
       { type: 'tasks', items: [
         { id: 'ask', text: '괄호 두 곳을 내 수업으로 바꿔 Gemini(<b>4 Hydrogen</b>)에 보냈어요 — 1~2분 뒤 코드 상자 두 개(Code.gs · index.html)가 나와요', hint: '빠른 모델은 기능을 빠뜨릴 때가 있어요. 모델 단추에서 Hydrogen 을 골라요.', img: [{ src: 's18_gemini_model', cap: '모델 단추 → 4 Hydrogen' }] },
@@ -226,10 +279,11 @@ export const STEPS = [
         { id: 'teacher', text: '<b>웹 앱 URL</b>을 복사해 새 탭에 열고, 주소 끝에 <b>?page=teacher</b> 를 붙여 비밀번호로 <b>교사 화면</b>에 들어갔어요', hint: '…/exec?page=teacher 처럼 붙여요. 비밀번호는 Code.gs 맨 위에 있어요.' },
         { id: 'pair', text: '아래 칸에 <b>학생 주소</b>(…/exec)를 붙여 QR을 만들고, <b>짝이 휴대폰으로 찍어</b> 학생으로 입장 → 내가 문제를 넘기면 짝 화면이 따라왔어요', hint: '짝은 학년·반·번호·이름을 아무렇게나 적어도 돼요. 문제를 넘기고 3초쯤 기다려요.' },
         { id: 'card', text: '짝이 답을 내니 내 교사 화면 카드가 <b>초록(정답) · 빨강(오답)</b>으로 바뀌고, 5번 <b>그림</b>이 작게 보였어요' },
+        { id: 'outside', optional: true, text: '(구글 화면이 잘 안 열릴 때) 교사 화면 위 <b>🌐 다른 주소용 index.html 받기</b> → 받은 index.html 을 새 폴더에 넣어 <b>Netlify Drop</b>에 끌어다 놓기 → 나온 주소가 학생 주소, 끝에 <b>?page=teacher</b> 를 붙이면 교사 화면', hint: '교사 화면조차 안 열리면 위 <b>다른 주소로 열기(GitHub)</b> 단추 → 웹 앱 주소(…/exec)를 붙여 넣으면 학생·교사 주소가 바로 나와요(파일 올릴 필요 없음). 화면과 저장은 그대로 내 시트·앱스스크립트가 맡아요.' },
         { id: 'sheetsee', optional: true, text: '(해 보고 싶으면) 시트로 돌아가 저절로 생긴 <b>[학생] · [응답]</b> 탭에 답이 쌓인 것을 봤어요' }] },
       { type: 'qrmaker' },
       { type: 'prompt', title: '2. 안 되거나 고치고 싶을 때 (같은 Gemini 대화에)', key: 'quizfix', small: true },
-      { type: 'note', html: '🔁 고친 코드를 붙여 넣은 뒤에는 꼭 <b>배포 → 배포 관리 → ✏️(연필) → 버전: 새 버전 → 배포</b>. 저장만 하면 학생 화면은 그대로예요. 「새 배포」를 누르면 주소가 바뀌어요.<br>🖍️ 화면에 오류가 나오면 그 글을 그대로 복사해 2번 프롬프트 괄호에 붙여요.' },
+      { type: 'note', html: '🔁 고친 코드를 붙여 넣은 뒤에는 꼭 <b>배포 → 배포 관리 → ✏️(연필) → 버전: 새 버전 → 배포</b>. 저장만 하면 학생 화면은 그대로예요. 「새 배포」를 누르면 주소가 바뀌어요.<br>🖍️ 화면에 오류가 나오면 그 글을 그대로 복사해 2번 프롬프트 괄호에 붙여요.<br>🌐 구글 화면이 「현재 파일을 열 수 없습니다」로 안 열리면(크롬에 구글 계정 여러 개): 시크릿 창으로 열거나, <b>Netlify·GitHub 다른 주소</b>로 열어요. 다른 주소는 구글 로그인을 쓰지 않아서 계정 문제가 없어요. 코드를 고쳐 새 버전으로 배포해도 다른 주소는 다시 올리지 않아도 돼요(「새 배포」로 주소가 바뀔 때만 다시).' },
       { type: 'check', id: 'quizsync', q: '교사가 문제를 넘기면 학생 화면은 어떻게 따라올까요?', options: ['교사가 학생 기기를 원격으로 조종해서', '학생 화면이 3초마다 서버에 「지금 몇 번 문제?」를 물어봐서', '구글 시트가 학생 휴대폰에 알림을 보내서'], answer: 1,
         ok: '✓ 맞아요! 학생 화면이 3초마다 앱스스크립트에 물어봐요. 그래서 넘기고 나서 조금 기다려야 해요.', no: '학생 화면이 3초마다 앱스스크립트에 「지금 몇 번?」을 물어봐요. 그래서 넘기고 나서 1~3초 뒤에 바뀌어요.' }] },
   // 12/3 사용자: 나이스 교육정보 개방 포털 API로 우리 반 오늘 시간표를 불러오는 교과 일기 앱(프롬프트는 연수 폴더 「Gemini 프롬프트(교과 일기앱 나이스).txt」)
