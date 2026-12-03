@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>앱스스크립트 앱 다른 주소로 열기</title>
+<style>
+  body { font-family: "Pretendard", "Malgun Gothic", sans-serif; margin: 0; background: #f6f7fb; color: #222; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  p.lead { color: #555; margin: 0 0 22px; line-height: 1.6; }
+  .card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.08); margin-bottom: 16px; }
+  label { font-weight: 700; display: block; margin-bottom: 8px; }
+  input[type=text] { width: 100%; box-sizing: border-box; font-size: 16px; padding: 12px; border: 1px solid #ccd; border-radius: 10px; }
+  button { font-size: 16px; padding: 10px 16px; border: 0; border-radius: 10px; background: #3557d6; color: #fff; cursor: pointer; margin-top: 10px; }
+  button.sub { background: #eef1fb; color: #3557d6; }
+  .row { display: flex; gap: 8px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
+  .row b { min-width: 70px; }
+  .row code { flex: 1; min-width: 200px; background: #f1f3f8; padding: 8px 10px; border-radius: 8px; word-break: break-all; font-size: 13px; }
+  .err { color: #c62828; margin-top: 8px; }
+  ol { line-height: 1.8; padding-left: 20px; }
+  .hidden { display: none; }
+  small { color: #666; }
+</style>
+</head>
+<body>
+<main id="maker" class="hidden">
+  <h1>🌐 앱스스크립트 앱 다른 주소로 열기</h1>
+  <p class="lead">구글 앱스스크립트 화면이 잘 안 열릴 때(여러 구글 계정으로 로그인한 브라우저 등) 쓰는 길입니다.<br>
+    화면과 저장은 그대로 내 구글 시트·앱스스크립트가 맡고, 이 페이지는 화면만 대신 띄워 줍니다.<br>
+    <small>※ 연수 4번 프롬프트(「다른 주소로 열기 코드」가 들어 있는 앱)로 만든 앱에서만 됩니다.</small></p>
+
+  <div class="card">
+    <label for="exec">① 웹 앱 주소 붙여 넣기 (…/exec 로 끝나는 주소)</label>
+    <input id="exec" type="text" placeholder="https://script.google.com/macros/s/……/exec" autocomplete="off">
+    <button id="make">주소 만들기</button>
+    <div id="err" class="err"></div>
+  </div>
+
+  <div id="result" class="card hidden">
+    <label>② 바로 쓰는 주소 (GitHub)</label>
+    <div class="row"><b>학생</b><code id="stu"></code><button class="sub" data-copy="stu">복사</button><button class="sub" data-open="stu">열기</button></div>
+    <div class="row"><b>교사</b><code id="tea"></code><button class="sub" data-copy="tea">복사</button><button class="sub" data-open="tea">열기</button></div>
+    <small>주소가 길면 han.gl 같은 짧은 주소로 바꾸거나 QR 코드로 나눠 주세요.</small>
+    <hr style="border:0;border-top:1px solid #eee;margin:18px 0">
+    <label>③ (선택) 내 Netlify 주소로 올리기</label>
+    <ol>
+      <li><button class="sub" id="dl">index.html 내려받기</button> (교사 화면의 「🌐 다른 주소용 index.html 받기」와 같은 파일)</li>
+      <li>바탕 화면에 새 폴더를 만들고 index.html 을 넣기</li>
+      <li><a href="https://app.netlify.com/drop" target="_blank">app.netlify.com/drop</a> 에 그 폴더를 끌어다 놓기 → 나온 주소가 학생 주소</li>
+      <li>교사 화면은 그 주소 끝에 <code>?page=teacher</code></li>
+    </ol>
+  </div>
+</main>
+
+<div id="msg" style="font-family:sans-serif;padding:24px;color:#555">불러오는 중…</div>
+
+<script>
+var EXEC_RE = /^https:\/\/script\.google\.com\/(a\/macros\/[\w.-]+\/|macros\/)s\/[\w-]+\/exec$/;
+var q = new URLSearchParams(location.search);
+var app = (q.get('app') || '').trim();
+
+function loaderFile(exec) {
+  return '<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1"><title>수업 앱</title></head>\n' +
+    '<body style="font-family:sans-serif;padding:24px;color:#555"><p id="msg">불러오는 중…</p>\n<script>\n' +
+    '// 이 주소의 앱스스크립트(구글 시트)가 화면을 보내 주고 답을 저장해요. 교사 화면은 주소 끝에 ?page=teacher\n' +
+    'var EXEC = ' + JSON.stringify(exec) + ';\n' +
+    'var PAGE = new URLSearchParams(location.search).get("page") === "teacher" ? "teacher" : "student";\n' +
+    'fetch(EXEC, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ fn: "outsidePage_", args: [PAGE, EXEC] }) })\n' +
+    '  .then(function (r) { return r.json(); })\n' +
+    '  .then(function (d) { if (!d.ok) throw new Error(d.err); document.open(); document.write(d.v); document.close(); })\n' +
+    '  .catch(function (e) { document.getElementById("msg").textContent = "화면을 못 불러왔어요. 새로 고침(F5) 해 주세요. (" + e.message + ")"; });\n' +
+    '<' + '/script></body></html>\n';
+}
+
+if (app) {
+  // 앱 띄우기
+  var msg = document.getElementById('msg');
+  if (!EXEC_RE.test(app)) {
+    msg.textContent = '웹 앱 주소가 올바르지 않아요. …/exec 로 끝나는 주소인지 확인해 주세요.';
+  } else {
+    var page = q.get('page') === 'teacher' ? 'teacher' : 'student';
+    fetch(app, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'outsidePage_', args: [page, app] }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (!d.ok) throw new Error(d.err); document.open(); document.write(d.v); document.close(); })
+      .catch(function (e) {
+        msg.textContent = '화면을 못 불러왔어요. 새로 고침(F5) 해 주세요. 계속 안 되면 선생님께 알려 주세요. (' + e.message + ')';
+      });
+  }
+} else {
+  // 주소 만들기 화면
+  document.getElementById('msg').className = 'hidden';
+  document.getElementById('maker').className = '';
+  var base = location.origin + location.pathname;
+  var cur = '';
+  document.getElementById('make').onclick = function () {
+    var v = document.getElementById('exec').value.trim().replace(/\?.*$/, '').replace(/\/dev$/, '/exec');
+    var err = document.getElementById('err');
+    err.textContent = '';
+    if (!EXEC_RE.test(v)) { err.textContent = '…/exec 로 끝나는 웹 앱 주소를 붙여 넣어 주세요. (배포 → 배포 관리 → 웹 앱 URL)'; return; }
+    cur = v;
+    var stu = base + '?app=' + encodeURIComponent(v);
+    document.getElementById('stu').textContent = stu;
+    document.getElementById('tea').textContent = stu + '&page=teacher';
+    document.getElementById('result').className = 'card';
+  };
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (t.dataset.copy) {
+      navigator.clipboard.writeText(document.getElementById(t.dataset.copy).textContent).then(function () { t.textContent = '복사됨'; setTimeout(function () { t.textContent = '복사'; }, 1500); });
+    } else if (t.dataset.open) {
+      window.open(document.getElementById(t.dataset.open).textContent, '_blank');
+    } else if (t.id === 'dl' && cur) {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([loaderFile(cur)], { type: 'text/html' }));
+      a.download = 'index.html';
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+  });
+}
+</script>
+</body>
+</html>
